@@ -1,12 +1,18 @@
-#pragma once //prevents double-loading
+#ifndef CIPHER_H
+#define CIPHER_H
+#pragma once
 #include <string>
 
-// We define the PACKAGE here so every file knows what it looks like
-struct CipherPackage {
-    std::string data;
+// This is the box we use to carry two things at once
+struct CipherResult {
+    std::string ciphertext;
     unsigned int seed;
 };
 
-// We "Announce" the functions here
-CipherPackage encryptMessage(std::string raw);
-void performCleanup(int* key);
+// Announcement: "I have a function that returns a CipherResult"
+CipherResult encryptMessage(std::string raw);
+
+// Announcement: "I have a function that takes a string and seed to fix it"
+std::string decryptMessage(std::string cipher, unsigned int seed);
+
+#endif
