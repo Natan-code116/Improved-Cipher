@@ -13,4 +13,4 @@ A high-performance C++ Cipher utilizing dynamic memory allocation and PRNG seedi
 
 ## 🔐 The Challenge
 I've encrypted a secret below. Use the **v2 Engine** with Seed `7900` to decrypt it:
-` [not done yet :( ] `
+` [ltRNVN2c.A:I?H^$] `
