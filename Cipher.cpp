@@ -3,42 +3,38 @@
 #include <cstdlib>
 
 CipherResult encryptMessage(std::string raw) {
-    // 1. Generate the Seed
+    // 1. Pick a seed (the 'starting point' for our random numbers)
     unsigned int s = static_cast<unsigned int>(std::time(0));
     std::srand(s);
 
-    // 2. Setup
-    int len = raw.length();
-    int* authkey = new int[len];
+    int len = static_cast<int>(raw.length());
 
-    // 3. Scramble (Full ASCII 32-126 range)
+    // 2. Scramble character by character
     for (int i = 0; i < len; i++) {
-        authkey[i] = std::rand() % 95;
-        // Shift within the printable range
-        raw[i] = (static_cast<int>(raw[i] - 32 + authkey[i]) % 95) + 32;
+        int currentShift = std::rand() % 95; // Get the next number in the sequence
+        raw[i] = (static_cast<int>(raw[i] - 32 + currentShift) % 95) + 32;
     }
 
-    // 4. Cleanup and Package
-    delete[] authkey;
-
+    // 3. Return the result and the seed used
     CipherResult package;
     package.ciphertext = raw;
     package.seed = s;
-
-    return package; // Returns the WHOLE box to main
+    return package;
 }
 
 std::string decryptMessage(std::string cipher, unsigned int seed) {
-    std::srand(seed); // Must use the SAME seed to get the same random numbers
-    int len = cipher.length();
-    int* authkey = new int[len];
+    // 1. Use the ACTUAL seed passed from main, NOT the current time
+    std::srand(seed);
 
+    int len = static_cast<int>(cipher.length());
+
+    // 2. Reverse the scramble
     for (int i = 0; i < len; i++) {
-        authkey[i] = std::rand() % 95;
-        // The +95 ensures we don't go below 0 before the modulo
-        cipher[i] = ((static_cast<int>(cipher[i]) - 32 - authkey[i] + 95) % 95) + 32;
+        int currentShift = std::rand() % 95;
+
+        // The math is correct here, it just needed the right currentShift!
+        cipher[i] = ((static_cast<int>(cipher[i]) - 32 - currentShift + 95) % 95) + 32;
     }
 
-    delete[] authkey;
     return cipher;
 }

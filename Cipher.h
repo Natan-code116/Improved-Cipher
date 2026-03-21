@@ -1,18 +1,21 @@
 #ifndef CIPHER_H
 #define CIPHER_H
-#pragma once
+
 #include <string>
 
-// This is the box we use to carry two things at once
+// 1. The Data Structure
 struct CipherResult {
     std::string ciphertext;
-    unsigned int seed;
+    unsigned int seed = 0;
 };
 
-// Announcement: "I have a function that returns a CipherResult"
+// 2. Encryption Logic Prototypes
 CipherResult encryptMessage(std::string raw);
-
-// Announcement: "I have a function that takes a string and seed to fix it"
 std::string decryptMessage(std::string cipher, unsigned int seed);
 
-#endif
+// 3. UI/File Prototypes
+void saveKey(unsigned int seed);
+void showEncryption(CipherResult res, std::string original);
+void showDecryption(std::string decrypted, unsigned int seed);
+
+#endif // CIPHER_H
